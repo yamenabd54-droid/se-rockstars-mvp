@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trusted Advisor Academy · SE Rockstars MVP Click-Dummy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --navy: #0f172a;
+    --navy-2: #1e293b;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 16px rgba(15,23,42,0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+
+  /* Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    border-bottom: 1px solid rgba(148,163,184,0.18);
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2dd4bf, #3b82f6, #8b5cf6);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0f172a;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 11px; color: #94a3b8; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .nav-btn.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-select, .lang-toggle {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(148,163,184,0.28);
+    color: #f8fafc;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill-select option { color: #0f172a; background: #fff; }
+
+  /* Layout */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Role Banner */
+  .role-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .role-banner strong { color: var(--text); }
+
+  /* Cards & Grids */
+  .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-equal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-equal { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card-dark {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    border: 1px solid rgba(148,163,184,0.2);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.16);
+  }
+  .section-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.015em;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--accent-soft); color: var(--accent); }
+  .badge-teal { background: var(--teal-soft); color: var(--teal); }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); }
+  .badge-green { background: var(--green-soft); color: var(--green); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-red { background: var(--red-soft); color: var(--red); }
+  .badge-dark { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: #0f766e; }
+  .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-outline:hover { background: var(--surface-2); }
+  .btn-danger-soft { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Progress Bar */
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2dd4bf, #2563eb);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* Self-assessment */
+  .assess-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .assess-row:last-of-type { border-bottom: none; }
+  .assess-row input[type="range"] { width: 140px; accent-color: var(--accent); }
+
+  /* Lessons */
+  .lesson-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .lesson-item.done { background: #f8fafc; border-color: #bbf7d0; }
+  .lesson-left { display: flex; align-items: flex-start; gap: 11px; }
+  .lesson-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    background: var(--surface-2);
+  }
+  .lesson-title { font-weight: 600; font-size: 13.5px; }
+  .lesson-meta { font-size: 12px; color: var(--muted); }
+
+  /* Filters */
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    background: var(--surface);
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .filter-bar select {
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    background: #fff;
+    color: var(--text);
+  }
+
+  /* Linked Session Group Card */
+  .session-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .session-group-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .linked-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 720px) { .linked-grid { grid-template-columns: 1fr; } }
+  .sub-session {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sub-session.player { border-left: 4px solid var(--accent); }
+  .sub-session.observer { border-left: 4px solid var(--teal); }
+  .seat-bar { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .seat-fill { height: 100%; background: var(--accent); }
+
+  /* Architecture Diagram */
+  .arch-box {
+    background: #0b1220;
+    color: #e2e8f0;
+    border-radius: 14px;
+    padding: 18px;
+    overflow-x: auto;
+    border: 1px solid #1e293b;
+  }
+  .schema-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px;
+  }
+  .schema-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .schema-cols {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: #334155;
+    line-height: 1.55;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    border-left: 4px solid #2dd4bf;
+    z-index: 99;
+    display: none;
+    max-width: 380px;
+  }
+  .event-log {
+    margin-top: 12px;
+    background: #0f172a;
+    color: #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .event-log div { margin-bottom: 4px; }
+  .event-log .ok { color: #4ade80; }
+  .event-log .info { color: #60a5fa; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">SE</div>
+      <div>
+        <div class="brand-title">Trusted Advisor Academy</div>
+        <div class="brand-sub" data-de="MVP Click-Dummy & Architektur · SE Rockstars" data-en="MVP Click-Dummy & Architecture · SE Rockstars">MVP Click-Dummy & Architektur · SE Rockstars</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('start', this)" data-de="1. Mein Start" data-en="1. My Start">1. Mein Start</button>
+      <button class="nav-btn" onclick="switchTab('path', this)" data-de="2. Lernpfad & KI-Rollenspiel" data-en="2. Learning Path & AI Roleplay">2. Lernpfad & KI-Rollenspiel</button>
+      <button class="nav-btn" onclick="switchTab('sessions', this)" data-de="3. Live-Sessions" data-en="3. Live Sessions">3. Live-Sessions</button>
+      <button class="nav-btn" onclick="switchTab('arch', this)" data-de="4. Architektur & Datenmodell" data-en="4. Architecture & Data Model">4. Architektur & Datenmodell</button>
+    </nav>
+
+    <div class="topbar-controls">
+      <select id="roleSelect" class="pill-select" onchange="updateRoleView()">
+        <option value="member">Rolle: Mitglied (Acme GmbH)</option>
+        <option value="leader">Rolle: Führungskraft (ohne Lizenz)</option>
+        <option value="admin">Rolle: SE-Rockstars Admin / MCP</option>
+      </select>
+      <button class="lang-toggle" id="langBtn" onclick="toggleLang()">DE / EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Dynamic Tenant / RLS Role Indicator -->
+  <div class="role-banner" id="roleBanner">
+    <div><strong id="roleTitle">Aktive Sicht: Mitglied (Solution Engineer · Kunde: Acme Software GmbH)</strong> — <span id="roleDesc">RLS aktiv (company_id = acme_01): sieht nur eigene Daten & gebuchte Sessions. KI-Zugriff strikt Read-Only.</span></div>
+    <span class="badge badge-teal mono" id="mcpBadge">MCP: READ-ONLY</span>
+  </div>
+
+  <!-- ================= TAB 1: MEIN START ================= -->
+  <section id="tab-start" class="tab-panel active">
+    <div class="grid-2">
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <!-- Guided Next Step Card -->
+        <div class="card-dark">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="badge badge-dark mono" data-de="DEIN NÄCHSTER SCHRITT · IMMER SICHTBAR" data-en="YOUR NEXT STEP · ALWAYS VISIBLE">DEIN NÄCHSTER SCHRITT · IMMER SICHTBAR</span>
+            <span class="badge badge-teal" id="recommendedTrackBadge">Empfohlen: Discovery Mastery</span>
+          </div>
+          <h2 style="font-size:22px; font-weight:800; margin-bottom:6px;" id="nextStepTitle">KI-Rollenspiel: Pain-Point Discovery (15 Min.)</h2>
+          <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:16px;" id="nextStepDesc">Übe gezielte Rückfragen im KI-Rollenspiel – dein Ergebnis zählt direkt in deinen Lernfortschritt und bereitet dich auf deine Live-Session am Donnerstag vor.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-teal" onclick="jumpToPath()" data-de="Jetzt starten →" data-en="Start now →">Jetzt starten →</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.08); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="jumpToSessions()" data-de="Passende Live-Session buchen" data-en="Book matching Live Session">Passende Live-Session buchen</button>
+          </div>
+        </div>
+
+        <!-- Onboarding Self-Assessment -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div class="section-heading" data-de="Geführter Start: Selbsteinschätzung (ersetzt Google Forms)" data-en="Guided Start: Self-Assessment (replaces Google Forms)">Geführter Start: Selbsteinschätzung (ersetzt Google Forms)</div>
+              <div class="section-sub" data-de="Bewerte deine Sicherheit (1 = Einstieg, 5 = sicher) – die Plattform empfiehlt sofort deinen Lernpfad." data-en="Rate your confidence (1 = beginner, 5 = confident) – the platform recommends your path immediately.">Bewerte deine Sicherheit (1 = Einstieg, 5 = sicher) – die Plattform empfiehlt sofort deinen Lernpfad.</div>
+            </div>
+            <span class="badge badge-blue">MVP #04</span>
+          </div>
+
+          <div class="assess-row">
+            <div><strong style="font-size:13.5px;">1. Discovery & Bedarfsanalyse</strong><div style="font-size:12px; color:var(--muted);">Geschäftsprobleme statt nur Features erfragen</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><input type="range" min="1" max="5" value="2" id="s1" oninput="document.getElementById('v1').textContent=this.value"><strong id="v1" class="mono">2</strong></div>
+          </div>
+          <div class="assess-row">
+            <div><strong style="font-size:13.5px;">2. Wertorientierte Produkt-Demo</strong><div style="font-size:12px; color:var(--muted);">Storytelling statt Feature-Dump</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><input type="range" min="1" max="5" value="4" id="s2" oninput="document.getElementById('v2').textContent=this.value"><strong id="v2" class="mono">4</strong></div>
+          </div>
+          <div class="assess-row">
+            <div><strong style="font-size:13.5px;">3. Einwandbehandlung & Executive Beratung</strong><div style="font-size:12px; color:var(--muted);">Souverän auf Preis- & Technik-Einwände reagieren</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><input type="range" min="1" max="5" value="3" id="s3" oninput="document.getElementById('v3').textContent=this.value"><strong id="v3" class="mono">3</strong></div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="calcRecommendation()" data-de="Empfohlenen Pfad aktualisieren" data-en="Update recommended path">Empfohlenen Pfad aktualisieren</button>
+            <span id="assessResult" style="font-size:12.5px; color:var(--teal); font-weight:600;"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Progress, Points, Badges, Certificate -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="section-heading" data-de="Dein Fortschritt & Profil" data-en="Your Progress & Profile">Dein Fortschritt & Profil</div>
+            <span class="badge badge-purple mono" id="xpBadge">420 Punkte</span>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Anna Weber · Solution Engineer · Acme Software GmbH</div>
+
+          <div style="margin-top:14px; display:flex; justify-content:space-between; font-size:13px; font-weight:600;">
+            <span>Kurs: Discovery Mastery</span>
+            <span id="progressPct" class="mono">60%</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-fill" id="progressBar" style="width:60%;"></div></div>
+          <div style="font-size:12px; color:var(--muted);" id="progressNote">3 von 5 Lektionen abgeschlossen (inkl. KI-Rollenspiel & Quiz)</div>
+
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Badges (MVP #05)</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="badgesWrap">
+              <span class="badge badge-green">✓ Geführter Start</span>
+              <span class="badge badge-blue">★ Erste Live-Session</span>
+              <span class="badge badge-amber">⚡ 3-Wochen-Serie</span>
+            </div>
+          </div>
+
+          <div style="margin-top:16px; padding:12px; border-radius:10px; background:var(--surface-2); font-size:12.5px;">
+            <strong>Zertifikat:</strong> <span id="certStatus">Noch 2 Lektionen bis zum PDF-Zertifikat „Discovery Mastery“.</span>
+          </div>
+        </div>
+
+        <!-- Live Backend Sync Log -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:13.5px;">Live Event-Sync → Bestehendes Backend</strong>
+            <span class="badge badge-green mono">NO SCRAPING</span>
+          </div>
+          <div style="font-size:12px; color:var(--muted);">Jede Aktion sendet ein strukturiertes Webhook-Event an das bestehende Leader-Reporting-Backend.</div>
+          <div class="event-log" id="eventLog">
+            <div class="info">[10:12] GET /api/v1/me/next-step → 200 OK (RLS: acme_01)</div>
+            <div class="ok">[10:14] EVENT assessment.completed → synced to Legacy Backend</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: LERNPFAD & KI-ROLLENSPIEL ================= -->
+  <section id="tab-path" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <div class="section-heading">Lernpfad: Discovery Mastery → Modul 1: Bedarf präzise aufdecken</div>
+          <div class="section-sub">Alle 5 Lektionstypen (Video, Text, Quiz, Aufgabe, KI-Rollenspiel) an einem Ort – Inhalte per API/MCP geladen (Draft → Freigabe → Live).</div>
+        </div>
+        <span class="badge badge-blue">MVP #01 · Fortschritt live gekoppelt</span>
+      </div>
+
+      <div class="lesson-item done">
+        <div class="lesson-left">
+          <div class="lesson-icon">🎬</div>
+          <div>
+            <div class="lesson-title">1. Warum Kunden selten das echte Problem nennen</div>
+            <div class="lesson-meta">Typ: Video · 8 Min. · Abgeschlossen</div>
+          </div>
+        </div>
+        <span class="badge badge-green">✓ Erledigt</span>
+      </div>
+
+      <div class="lesson-item done">
+        <div class="lesson-left">
+          <div class="lesson-icon">📄</div>
+          <div>
+            <div class="lesson-title">2. Leitfaden: Die 5 besten Discovery-Rückfragen</div>
+            <div class="lesson-meta">Typ: Text · 5 Min. · Abgeschlossen</div>
+          </div>
+        </div>
+        <span class="badge badge-green">✓ Erledigt</span>
+      </div>
+
+      <div class="lesson-item done">
+        <div class="lesson-left">
+          <div class="lesson-icon">📝</div>
+          <div>
+            <div class="lesson-title">3. Vorbereitung: Eigenen Kundencase strukturieren</div>
+            <div class="lesson-meta">Typ: Aufgabe (ersetzt Google Forms) · Abgeschlossen</div>
+          </div>
+        </div>
+        <span class="badge badge-green">✓ Erledigt</span>
+      </div>
+
+      <div class="lesson-item" id="lesson-quiz">
+        <div class="lesson-left">
+          <div class="lesson-icon">❓</div>
+          <div>
+            <div class="lesson-title">4. Kurz-Check: Offene vs. geschlossene Discovery-Fragen</div>
+            <div class="lesson-meta">Typ: Quiz · 3 Fragen · +50 Punkte</div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnQuiz" onclick="completeLesson('quiz', 50)">Quiz abschließen</button>
+      </div>
+
+      <div class="lesson-item" id="lesson-ai" style="border-color:#c4b5fd; background:#faf5ff;">
+        <div class="lesson-left">
+          <div class="lesson-icon" style="background:#ede9fe;">🤖</div>
+          <div>
+            <div class="lesson-title">5. KI-Rollenspiel: Skeptischer IT-Leiter im Erstgespräch</div>
+            <div class="lesson-meta">Typ: KI-Rollenspiel · Ergebnis (Score & Feedback) fließt direkt in deinen Fortschritt + Leader-Report · +100 Punkte</div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnAi" onclick="completeLesson('ai', 100)">KI-Rollenspiel abschließen (Demo: 88/100)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: LIVE-SESSIONS ================= -->
+  <section id="tab-sessions" class="tab-panel">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <div>
+        <div class="section-heading">Live-Sessions im Lernpfad (Verknüpfte Spieler- & Beobachter-Sessions)</div>
+        <div class="section-sub">MVP #02 & #03: Beide Sessions gehören zu EINER SessionGroup – Verschieben oder Löschen wirkt immer atomar auf beide.</div>
+      </div>
+      <span class="badge badge-teal">Google Meet + Pflicht-Aufzeichnung</span>
+    </div>
+
+    <div class="filter-bar">
+      <select id="fTopic" onchange="renderSessions()">
+        <option value="all">Alle Themen</option>
+        <option value="Discovery">Discovery</option>
+        <option value="Demo">Produkt-Demo</option>
+        <option value="Einwandbehandlung">Einwandbehandlung</option>
+      </select>
+      <select id="fLang" onchange="renderSessions()">
+        <option value="all">Alle Sprachen (DE / EN)</option>
+        <option value="DE">Deutsch (DE)</option>
+        <option value="EN">English (EN)</option>
+      </select>
+      <select id="fType" onchange="renderSessions()">
+        <option value="all">Alle Typen</option>
+        <option value="Rollenspiel">Verknüpftes Rollenspiel</option>
+        <option value="Workshop">Workshop</option>
+      </select>
+    </div>
+
+    <div id="sessionsContainer"></div>
+  </section>
+
+  <!-- ================= TAB 4: ARCHITEKTUR & DATENMODELL ================= -->
+  <section id="tab-arch" class="tab-panel">
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <!-- 1. Architecture Diagram -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <div class="section-heading">01 · Ziel-Architektur (1 Person + KI · Live in 3 Monaten · EU-Hosting)</div>
+            <div class="section-sub">Kein Over-Engineering: Ein moderner Full-Stack-Kern (Next.js + Supabase EU), saubere API/MCP-Leitplanken und Webhook-Bridge zum bestehenden Backend.</div>
+          </div>
+          <span class="badge badge-purple mono">~150–350 € / Monat bei 1.000 Mitgliedern</span>
+        </div>
+
+        <div class="arch-box">
+          <svg viewBox="0 0 1060 365" width="100%" style="min-width:780px; display:block;">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+              <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+              </marker>
+            </defs>
+
+            <!-- Clients -->
+            <rect x="16" y="20" width="210" height="88" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="30" y="44" fill="#60a5fa" font-size="11" font-weight="700" font-family="JetBrains Mono">RESPONSIVE WEB (DE/EN)</text>
+            <text x="30" y="65" fill="#f8fafc" font-size="13" font-weight="700">Next.js App (EU Vercel/Hetzner)</text>
+            <text x="30" y="84" fill="#94a3b8" font-size="11">Mitglied · Leader · Login: E-Mail-Code & Google</text>
+
+            <!-- AI Agents / MCP Clients -->
+            <rect x="16" y="138" width="210" height="96" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="30" y="162" fill="#c4b5fd" font-size="11" font-weight="700" font-family="JetBrains Mono">KI-AGENTEN & CONTENT-PIPELINE</text>
+            <text x="30" y="183" fill="#f8fafc" font-size="13" font-weight="700">Admin-Agenten · Member-KI</text>
+            <text x="30" y="202" fill="#94a3b8" font-size="11">Admin: Full CRUD + Content (Draft→Live)</text>
+            <text x="30" y="218" fill="#4ade80" font-size="11">Mitglied-KI: strikt READ-ONLY</text>
+
+            <!-- Core API + MCP Gateway -->
+            <rect x="285" y="48" width="235" height="170" rx="12" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/>
+            <text x="302" y="74" fill="#2dd4bf" font-size="11" font-weight="700" font-family="JetBrains Mono">CORE API & MCP GATEWAY</text>
+            <text x="302" y="96" fill="#ffffff" font-size="14" font-weight="700">REST API + MCP Server</text>
+            <text x="302" y="118" fill="#cbd5e1" font-size="11.5">• RBAC & Scope Check (Admin vs Member)</text>
+            <text x="302" y="138" fill="#cbd5e1" font-size="11.5">• Atomare Session-Buchung (Lock)</text>
+            <text x="302" y="158" fill="#cbd5e1" font-size="11.5">• Content-Ingest mit Draft-Freigabe</text>
+            <text x="302" y="178" fill="#cbd5e1" font-size="11.5">• Audit-Log für alle Admin/MCP-Calls</text>
+            <text x="302" y="198" fill="#94a3b8" font-size="11">OpenAPI Spec + MCP Tools (TypeScript)</text>
+
+            <!-- Database -->
+            <rect x="580" y="20" width="225" height="106" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="596" y="44" fill="#4ade80" font-size="11" font-weight="700" font-family="JetBrains Mono">POSTGRESQL (EU FRANKFURT)</text>
+            <text x="596" y="65" fill="#f8fafc" font-size="13" font-weight="700">Supabase EU · Auth + DB</text>
+            <text x="596" y="85" fill="#cbd5e1" font-size="11">• Row-Level Security (company_id)</text>
+            <text x="596" y="103" fill="#cbd5e1" font-size="11">• SessionGroups, Fortschritt, Badges</text>
+
+            <!-- Existing Backend -->
+            <rect x="580" y="148" width="225" height="100" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="596" y="172" fill="#fbbf24" font-size="11" font-weight="700" font-family="JetBrains Mono">BESTEHENDES BACKEND</text>
+            <text x="596" y="193" fill="#f8fafc" font-size="13" font-weight="700">Verträge · Seats · Leader-Portal</text>
+            <text x="596" y="213" fill="#cbd5e1" font-size="11">• Echtzeit-Webhooks (kein Scraping!)</text>
+            <text x="596" y="231" fill="#cbd5e1" font-size="11">• Frühwarn-Signale & Status-Mails</text>
+
+            <!-- External Services -->
+            <rect x="850" y="20" width="192" height="106" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+            <text x="864" y="44" fill="#94a3b8" font-size="11" font-weight="700" font-family="JetBrains Mono">VIDEO & MAIL</text>
+            <text x="864" y="66" fill="#f8fafc" font-size="12.5" font-weight="700">Google Meet API</text>
+            <text x="864" y="83" fill="#cbd5e1" font-size="11">Auto-Links + Aufzeichnung</text>
+            <text x="864" y="106" fill="#f8fafc" font-size="12.5" font-weight="700">Resend (EU) · 1 Mail-System</text>
+
+            <!-- AI Roleplay Bridge -->
+            <rect x="850" y="148" width="192" height="100" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.2"/>
+            <text x="864" y="172" fill="#c4b5fd" font-size="11" font-weight="700" font-family="JetBrains Mono">KI-ROLLENSPIEL-TOOL</text>
+            <text x="864" y="194" fill="#f8fafc" font-size="12.5" font-weight="700">Webhook / Result API</text>
+            <text x="864" y="214" fill="#cbd5e1" font-size="11">Score + Feedback zählen</text>
+            <text x="864" y="230" fill="#cbd5e1" font-size="11">direkt zum Kursfortschritt</text>
+
+            <!-- Bottom Guardrail Strip -->
+            <rect x="16" y="280" width="1026" height="65" rx="10" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.35)"/>
+            <text x="34" y="305" fill="#2dd4bf" font-size="12" font-weight="700" font-family="JetBrains Mono">HINTERFRAGEN / HUMAN-IN-THE-LOOP GUARDRAIL:</text>
+            <text x="34" y="327" fill="#e2e8f0" font-size="12">Inhalte werden per API/MCP geladen, landen aber erst im Status DRAFT → schnelle 1-Klick-Freigabe statt ungeprüftem Live-Push. Zudem konsolidieren wir 3 Mail-Systeme auf 1 (Resend).</text>
+
+            <!-- Arrows -->
+            <line x1="226" y1="68" x2="282" y2="100" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <line x1="226" y1="184" x2="282" y2="165" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+            <line x1="520" y1="100" x2="577" y2="74" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+            <line x1="520" y1="168" x2="577" y2="195" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <line x1="805" y1="74" x2="847" y2="74" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <line x1="805" y1="195" x2="847" y2="195" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 2. Core Data Model -->
+      <div class="card">
+        <div class="section-heading">02 · Kern-Datenmodell (PostgreSQL + RLS · Erweiterbar für Level & Skill-Profil)</div>
+        <div class="section-sub">Verknüpfte Sessions als atomare Einheit (`session_groups` → `sessions`) + Mandantentrennung über `company_id` + JSONB-Erweiterbarkeit.</div>
+        <div class="grid-3">
+          <div class="schema-card">
+            <div class="schema-title">companies &amp; users &amp; memberships</div>
+            <div class="schema-cols">
+              companies(id, name, seat_limit, legacy_id)<br>
+              users(id, email, name, locale DE/EN)<br>
+              memberships(user_id, company_id,<br>
+              &nbsp;&nbsp;role: member|leader_no_seat|admin,<br>
+              &nbsp;&nbsp;license_active, metadata JSONB)
+            </div>
+          </div>
+          <div class="schema-card" style="border-color:#93c5fd;">
+            <div class="schema-title">session_groups → sessions → bookings</div>
+            <div class="schema-cols">
+              <strong>session_groups</strong>(id, title, topic, lang,<br>
+              &nbsp;&nbsp;starts_at, meet_url, recording_url)<br>
+              <strong>sessions</strong>(id, group_id FK CASCADE,<br>
+              &nbsp;&nbsp;slot_type: <strong>player|observer</strong>, max_seats)<br>
+              <strong>bookings</strong>(id, session_id, user_id,<br>
+              &nbsp;&nbsp;status, attended_at) UNIQUE(session,user)
+            </div>
+          </div>
+          <div class="schema-card">
+            <div class="schema-title">learning_paths &amp; progress &amp; audit</div>
+            <div class="schema-cols">
+              courses → modules → lessons<br>
+              &nbsp;&nbsp;(type: video|text|quiz|task|ai_roleplay,<br>
+              &nbsp;&nbsp;status: draft|published)<br>
+              lesson_progress(user_id, lesson_id,<br>
+              &nbsp;&nbsp;score, completed_at, source)<br>
+              mcp_audit_log(actor, role, tool, payload)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Tech Decisions, Risks & AI Workflow -->
+      <div class="grid-equal">
+        <div class="card">
+          <div class="section-heading">03 · Technologie-Entscheidungen &amp; größte Risiken</div>
+          <div style="font-size:13px; color:#334155; display:flex; flex-direction:column; gap:9px; margin-top:8px;">
+            <div><strong>Stack (Buy vs. Build):</strong> <strong>Next.js (TypeScript)</strong> für Web + API + MCP-Endpunkte; <strong>Supabase EU (Frankfurt)</strong> für PostgreSQL, RLS &amp; E-Mail-Code/Google-Login; <strong>Resend EU</strong> für 1 zentrales Mail-System; <strong>Google Meet API</strong> für Video/Aufzeichnungen. Selbst gebaut: Lernpfad-Logik, verknüpfte Sessions, MCP-Guardrails &amp; Legacy-Webhook-Bridge.</div>
+            <div><strong>Risiko 1 – Doppelbuchung (Player-Plätze):</strong> Gelöst durch PostgreSQL-Transaktion mit Zeilen-Sperre (<span class="mono">SELECT ... FOR UPDATE</span>) + <span class="mono">UNIQUE(session_id, user_id)</span>.</div>
+            <div><strong>Risiko 2 – MCP-Fehlbedienung / Rechte-Leak:</strong> Strikte Trennung in Read-Only-Tools (Mitglied) vs. Admin-Tools + <span class="mono">Draft</span>-Freigabe für KI-Inhalte + Audit-Log.</div>
+            <div><strong>Risiko 3 – Google-Meet-Aufzeichnungen &amp; Legacy-Sync:</strong> Asynchrone Job-Queue mit Retry-Logik, damit kein Event oder Recording-Link verloren geht.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-heading">04 · Wie ich mit KI gearbeitet habe</div>
+          <div style="font-size:13px; color:#334155; display:flex; flex-direction:column; gap:9px; margin-top:8px;">
+            <div><strong>Eingesetzte Tools:</strong> Google Antigravity / Gemini für Architektur-Sparring, Datenmodell-Prüfung und schnelles Prototyping dieses interaktiven Click-Dummies.</div>
+            <div><strong>Wo KI geholfen hat:</strong> Schnelle Umsetzung der zweisprachigen UI (DE/EN), responsives Layout, interaktive Buchungs- und Fortschrittslogik sowie Visualisierung der Architektur in unter 4 Stunden.</div>
+            <div><strong>Wo ich bewusst korrigiert / geschärft habe:</strong>
+              <br>1) Verknüpfte Sessions als atomare <span class="mono">session_groups</span>-Einheit modelliert statt zwei loser Termine.
+              <br>2) Bewusste Empfehlung eines <span class="mono">Draft</span>-Freigabeschritts vor KI-Content-Publishing (Human-in-the-Loop).
+              <br>3) Kein Over-Engineering (keine Microservices / kein Kubernetes für 1.000 Nutzer).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let lang = 'de';
+  let xp = 420;
+  let completed = { quiz: false, ai: false };
+
+  const sessionGroups = [
+    {
+      id: 'sg-1',
+      title: 'Discovery Rollenspiel: Budget- & Pain-Analyse',
+      topic: 'Discovery',
+      type: 'Rollenspiel',
+      lang: 'DE',
+      date: 'Do, 14.01.2027 · 10:00–11:00 CET',
+      meet: 'meet.google.com/se-disc-01',
+      recording: null,
+      player: { max: 4, booked: 3, mine: false },
+      observer: { booked: 14, mine: false }
+    },
+    {
+      id: 'sg-2',
+      title: 'Value-First Product Demo (EN)',
+      topic: 'Demo',
+      type: 'Rollenspiel',
+      lang: 'EN',
+      date: 'Fr, 15.01.2027 · 14:00–15:00 CET',
+      meet: 'meet.google.com/se-demo-02',
+      recording: null,
+      player: { max: 4, booked: 4, mine: false },
+      observer: { booked: 19, mine: true }
+    },
+    {
+      id: 'sg-3',
+      title: 'Einwandbehandlung: „Zu teuer & zu komplex“',
+      topic: 'Einwandbehandlung',
+      type: 'Rollenspiel',
+      lang: 'DE',
+      date: 'Di, 19.01.2027 · 16:00–17:00 CET',
+      meet: 'meet.google.com/se-obj-03',
+      recording: 'Aufzeichnung verfügbar (Vorwoche · 54 Min.)',
+      player: { max: 4, booked: 2, mine: false },
+      observer: { booked: 11, mine: false }
+    }
+  ];
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400);
+  }
+
+  function addLog(msg, cls = 'ok') {
+    const log = document.getElementById('eventLog');
+    const now = new Date().toTimeString().slice(0,5);
+    const d = document.createElement('div');
+    d.className = cls;
+    d.textContent = `[${now}] ${msg}`;
+    log.prepend(d);
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function jumpToPath() {
+    switchTab('path', document.querySelectorAll('.nav-btn')[1]);
+  }
+  function jumpToSessions() {
+    switchTab('sessions', document.querySelectorAll('.nav-btn')[2]);
+  }
+
+  function toggleLang() {
+    lang = lang === 'de' ? 'en' : 'de';
+    document.querySelectorAll('[data-de]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    showToast(lang === 'de' ? 'Sprache auf Deutsch (DE) umgestellt' : 'Language switched to English (EN)');
+  }
+
+  function updateRoleView() {
+    const role = document.getElementById('roleSelect').value;
+    const title = document.getElementById('roleTitle');
+    const desc = document.getElementById('roleDesc');
+    const mcp = document.getElementById('mcpBadge');
+    if (role === 'member') {
+      title.textContent = 'Aktive Sicht: Mitglied (Solution Engineer · Kunde: Acme Software GmbH)';
+      desc.textContent = 'RLS aktiv (company_id = acme_01): sieht nur eigene Daten & gebuchte Sessions. KI-Zugriff strikt Read-Only.';
+      mcp.textContent = 'MCP: READ-ONLY';
+      mcp.className = 'badge badge-teal mono';
+    } else if (role === 'leader') {
+      title.textContent = 'Aktive Sicht: Führungskraft beim Kunden (ohne eigene Lern-Lizenz · Acme Software GmbH)';
+      desc.textContent = 'RLS aktiv (company_id = acme_01): sieht Team-Nutzung & Wirkung im Leader-Portal, aber keine fremden Kundendaten.';
+      mcp.textContent = 'LEADER: REPORT-ONLY';
+      mcp.className = 'badge badge-amber mono';
+    } else {
+      title.textContent = 'Aktive Sicht: SE-Rockstars Admin / KI-Agent (API & MCP)';
+      desc.textContent = 'Voller API-/MCP-Zugriff auf Kunden, Seats, Sessions & Content-Ingest (mit Draft-Freigabe & Audit-Log).';
+      mcp.textContent = 'MCP: ADMIN CRUD + AUDIT';
+      mcp.className = 'badge badge-purple mono';
+    }
+    addLog(`AUTH switch_role → ${role} (RLS enforced)`, 'info');
+  }
+
+  function calcRecommendation() {
+    const s1 = +document.getElementById('s1').value;
+    const s2 = +document.getElementById('s2').value;
+    const s3 = +document.getElementById('s3').value;
+    let rec = 'Discovery Mastery';
+    let next = 'KI-Rollenspiel: Pain-Point Discovery (15 Min.)';
+    if (s2 <= s1 && s2 <= s3) {
+      rec = 'Value-First Demo Track';
+      next = 'KI-Rollenspiel: 10-Minuten Executive Demo';
+    } else if (s3 < s1 && s3 < s2) {
+      rec = 'Einwandbehandlung & Beratung';
+      next = 'Live-Rollenspiel: Preis-Einwände souverän lösen';
+    }
+    document.getElementById('recommendedTrackBadge').textContent = 'Empfohlen: ' + rec;
+    document.getElementById('nextStepTitle').textContent = next;
+    document.getElementById('assessResult').textContent = '✓ Pfad aktualisiert → ' + rec;
+    addLog(`POST /api/v1/assessments → recommended="${rec}"`, 'ok');
+    showToast('Empfohlener Lernpfad aktualisiert: ' + rec);
+  }
+
+  function completeLesson(key, pts) {
+    if (completed[key]) return;
+    completed[key] = true;
+    xp += pts;
+    const doneCount = 3 + (completed.quiz ? 1 : 0) + (completed.ai ? 1 : 0);
+    const pct = Math.round((doneCount / 5) * 100);
+    document.getElementById('xpBadge').textContent = xp + ' Punkte';
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressNote').textContent = `${doneCount} von 5 Lektionen abgeschlossen (inkl. KI-Rollenspiel & Quiz)`;
+
+    if (key === 'quiz') {
+      document.getElementById('lesson-quiz').classList.add('done');
+      const b = document.getElementById('btnQuiz');
+      b.textContent = '✓ Erledigt (+50)';
+      b.disabled = true;
+      addLog('EVENT lesson.completed (quiz) → synced to Legacy Backend', 'ok');
+    } else if (key === 'ai') {
+      document.getElementById('lesson-ai').classList.add('done');
+      const b = document.getElementById('btnAi');
+      b.textContent = '✓ Score 88/100 gespeichert';
+      b.disabled = true;
+      const bw = document.getElementById('badgesWrap');
+      const sp = document.createElement('span');
+      sp.className = 'badge badge-purple';
+      sp.textContent = '🤖 KI-Rollenspiel 88/100';
+      bw.appendChild(sp);
+      addLog('WEBHOOK ai_roleplay.scored (88/100) → progress + Leader Report updated', 'ok');
+    }
+    if (doneCount === 5) {
+      document.getElementById('certStatus').innerHTML = '<strong style="color:#16a34a;">✓ Freigeschaltet!</strong> Zertifikat „Discovery Mastery“ bereit zum Download.';
+      showToast('Kurs zu 100% abgeschlossen – Zertifikat freigeschaltet!');
+    } else {
+      showToast(`Fortschritt aktualisiert (${pct}%) & an Backend synchronisiert!`);
+    }
+  }
+
+  function toggleBook(groupId, slot) {
+    const g = sessionGroups.find(x => x.id === groupId);
+    const s = g[slot];
+    if (s.mine) {
+      s.mine = false;
+      s.booked--;
+      addLog(`DELETE /api/v1/bookings (${groupId}/${slot}) → 200 OK`, 'info');
+      showToast(`Buchung storniert (${slot === 'player' ? 'Spieler' : 'Beobachter'}).`);
+    } else {
+      if (slot === 'player' && s.booked >= s.max) return;
+      s.mine = true;
+      s.booked++;
+      addLog(`POST /api/v1/bookings (${groupId}/${slot}) → TX LOCK OK · Mail-Reminder geplant`, 'ok');
+      showToast(`Gebucht als ${slot === 'player' ? 'Spieler' : 'Beobachter'}! Google-Meet-Link & Erinnerung aktiv.`);
+    }
+    renderSessions();
+  }
+
+  function renderSessions() {
+    const topic = document.getElementById('fTopic').value;
+    const fLang = document.getElementById('fLang').value;
+    const fType = document.getElementById('fType').value;
+    const wrap = document.getElementById('sessionsContainer');
+    wrap.innerHTML = '';
+
+    const filtered = sessionGroups.filter(g =>
+      (topic === 'all' || g.topic === topic) &&
+      (fLang === 'all' || g.lang === fLang) &&
+      (fType === 'all' || g.type === fType)
+    );
+
+    if (!filtered.length) {
+      wrap.innerHTML = '<div class="card" style="color:var(--muted);">Keine Sessions für diese Filterkombination gefunden.</div>';
+      return;
+    }
+
+    filtered.forEach(g => {
+      const pFull = g.player.booked >= g.player.max && !g.player.mine;
+      const pPct = Math.round((g.player.booked / g.player.max) * 100);
+      const div = document.createElement('div');
+      div.className = 'session-group';
+      div.innerHTML = `
+        <div class="session-group-top">
+          <div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="badge badge-blue">${g.topic}</span>
+              <span class="badge badge-purple">${g.lang}</span>
+              <span class="badge badge-teal mono">SessionGroup: ${g.id}</span>
+              ${g.recording ? `<span class="badge badge-green">🎥 ${g.recording}</span>` : ''}
+            </div>
+            <div style="font-size:16px; font-weight:700;">${g.title}</div>
+            <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">📅 ${g.date} · 🔗 ${g.meet} (Erinnerung 24h &amp; 1h vorher)</div>
+          </div>
+          <span class="badge badge-amber">Atomar verknüpft (1 Einheit)</span>
+        </div>
+
+        <div class="linked-grid">
+          <div class="sub-session player">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:13.5px;">🎭 Spieler-Session (aktiv üben)</strong>
+                <span class="badge ${pFull ? 'badge-red' : 'badge-blue'} mono">${g.player.booked} / ${g.player.max} Plätze</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-top:4px;">Begrenzte Plätze · PostgreSQL Lock verhindert Überbuchung</div>
+              <div class="seat-bar"><div class="seat-fill" style="width:${pPct}%; background:${pFull ? '#dc2626' : '#2563eb'};"></div></div>
+            </div>
+            <div>
+              ${g.player.mine
+                ? `<button class="btn btn-danger-soft btn-sm" onclick="toggleBook('${g.id}','player')">✓ Gebucht – Stornieren</button>`
+                : `<button class="btn btn-primary btn-sm" ${pFull ? 'disabled' : ''} onclick="toggleBook('${g.id}','player')">${pFull ? 'Ausgebucht (nutze Beobachter-Session)' : 'Als Spieler buchen'}</button>`
+              }
+            </div>
+          </div>
+
+          <div class="sub-session observer">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:13.5px;">👀 Beobachter-Session (offen)</strong>
+                <span class="badge badge-teal mono">${g.observer.booked} angemeldet · Offen</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-top:4px;">Unbegrenzte Plätze · wird immer zusammen mit Spieler-Session verschoben/gelöscht</div>
+            </div>
+            <div>
+              ${g.observer.mine
+                ? `<button class="btn btn-danger-soft btn-sm" onclick="toggleBook('${g.id}','observer')">✓ Als Beobachter gebucht – Stornieren</button>`
+                : `<button class="btn btn-teal btn-sm" onclick="toggleBook('${g.id}','observer')">Als Beobachter buchen</button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+      wrap.appendChild(div);
+    });
+  }
+
+  renderSessions();
+</script>
+</body>
+</html>
